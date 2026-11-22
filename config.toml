@@ -55,10 +55,12 @@ DefaultContentLanguage = "en"
   [params.homeInfoParams]
     Title = "Hi, I'm Sam(antha) 👋"
     Content = """
-Senior Site Reliability Engineer and systems architect — I design, scale, and
-harden large Kubernetes / OpenShift platforms, and automate the software lifecycle
-with AI agents. I write about SRE, Kubernetes, and AI-driven automation — and I
-road-cycle away the pager fatigue.
+Senior Site Reliability Engineer and systems architect. I design, scale, and
+harden large Kubernetes / OpenShift platforms — and lately, I'm automating the
+whole software lifecycle with AI agents, from issue triage to release.
+
+Off the bike and behind a keyboard, or on it climbing cols — either way,
+reliability is the hobby.
 
 <p id="gh-stats" aria-label="Samantha's GitHub stats" style="display:inline-flex;flex-wrap:wrap;gap:.6em;margin:0.8em 0;font-size:.9em">
   <noscript><a href="https://github.com/samanthajayasinghe">github.com/samanthajayasinghe</a></noscript>
