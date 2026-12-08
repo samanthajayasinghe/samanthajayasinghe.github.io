@@ -37,7 +37,7 @@ RSA's security rests on one fact:
 
 > **Multiplying two large primes is instant. Un-multiplying them is astronomically hard.**
 
-Try it yourself:
+*Try it yourself:*
 
 - `13 × 17 = 221` — you did this in your head.
 - Now factor `221` — you have to *search*.
@@ -45,7 +45,8 @@ Try it yourself:
 Scale this up. Multiply two 617-digit prime numbers. Any laptop does it instantly.
 But given only the result, finding those two primes with the best-known classical
 algorithms would take longer than the lifetime of the universe — not thousands of
-years, but **billions of billions** of years.
+years, but **billions of billions** of years. The scheme was introduced in 1978 by
+[Rivest, Shamir, and Adleman](https://people.csail.mit.edu/rivest/Rsapaper.pdf).
 
 ### How the keys are built
 
@@ -53,7 +54,7 @@ years, but **billions of billions** of years.
 2. Multiply them: `n = p × q`. Publish `n` — it's your **public key**.
 3. Keep `p` and `q` secret — together they form your **private key**.
 
-The genius of RSA is a number-theoretic result from the 1700s. **Euler's theorem**
+The genius of RSA is a number-theoretic result from the 1700s. **[Euler's theorem](https://en.wikipedia.org/wiki/Euler%27s_theorem)**
 guarantees that if you know the factorization of `n`, you can compute a special
 exponent `d` such that:
 
@@ -90,7 +91,8 @@ An elliptic curve is the set of points satisfying an equation like:
 y² = x³ + 7   (computed modulo a large prime)
 ```
 
-On this curve, mathematicians define a peculiar way to "add" two points — draw a
+The idea of using elliptic curves for cryptography was proposed independently by
+[Neal Koblitz](https://web.archive.org/web/20170131062421/http://www.ams.org/journals/mcom/1987-48-177/S0025-5718-1987-0866109-5/S0025-5718-1987-0866109-5.pdf) and [Victor Miller](https://www.researchgate.net/publication/266725509_Use_of_Elliptic_Curves_in_Cryptography) in 1985. On this curve, mathematicians define a peculiar way to "add" two points — draw a
 line through them, find where it hits the curve a third time, and reflect. It looks
 nothing like ordinary addition, but it obeys the same rules, which lets us define
 multiplication as repeated addition:
@@ -127,7 +129,9 @@ logarithms. Which brings us to the villain of our story.
 ### Shor's algorithm
 
 In 1994, Peter Shor discovered that a quantum computer could solve both factoring
-*and* discrete logarithms in **polynomial time**. To understand why that's
+*and* discrete logarithms in **polynomial time** — his paper,
+"[Algorithms for quantum computation: discrete logs and factoring](https://ieeexplore.ieee.org/document/365700),"
+is now one of the most cited results in computer science. To understand why that's
 devastating, compare:
 
 ```
@@ -170,7 +174,9 @@ inside noise**.
 
 ### The Learning With Errors problem
 
-In 2005, Oded Regev introduced a deceptively simple problem. Take a secret vector
+In 2005, Oded Regev introduced a deceptively simple problem, in his paper
+"[On lattices, learning with errors, random linear codes, and cryptography](https://cims.nyu.edu/~regev/papers/qcrypt.pdf)."
+Take a secret vector
 `s` and a public random matrix `A`. Compute:
 
 ```
@@ -214,7 +220,7 @@ dimensions. That's the arena.
 In August 2024, NIST finalized the first post-quantum standards, both built on
 Module-LWE (a compact, practical variant of the noise idea):
 
-### ML-KEM — the new key exchange (FIPS 203)
+### ML-KEM — the new key exchange ([FIPS 203](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf))
 
 Replaces Diffie-Hellman/ECDH for establishing shared secrets:
 
@@ -230,7 +236,7 @@ Alice decrypts:   strips the noise using s, recovers K
 Attacker sees:    A, b, c — and faces the LWE problem
 ```
 
-### ML-DSA — the new signature (FIPS 204)
+### ML-DSA — the new signature ([FIPS 204](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf))
 
 Replaces RSA/ECDSA signatures: the signature is a vector satisfying a lattice
 equation that only the secret holder can produce quickly, but anyone can verify
@@ -259,7 +265,10 @@ Shared secret = KDF( classical_secret  ‖  post-quantum_secret )
 Today's TLS connections in major browsers already negotiate **X25519MLKEM768** — a
 key exchange combining an elliptic-curve secret *and* a lattice secret, with both
 required. If either one falls, the connection stays secure. You get quantum
-protection *now* without betting everything on brand-new math.
+protection *now* without betting everything on brand-new math. The details are
+specified by the IETF in
+"[X25519Kyber768Draft00 hybrid post-quantum key agreement](https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-kyber/)"
+and its successor hybrids.
 
 ## Conclusion: The Endless Game
 
@@ -278,5 +287,12 @@ has always defeated clever analysis: **a well-placed bit of noise.**
 
 ---
 
-*Further reading: NIST FIPS 203/204/205 (free PDFs), the original Regev LWE paper
-(2005), and Daniel J. Bernstein's blog for colorful commentary on all of it.*
+*Further reading:* the
+[NIST post-quantum standards — FIPS 203](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf),
+[FIPS 204](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf), and
+[FIPS 205](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf) (free PDFs) —
+[Shor's 1994 paper](https://ieeexplore.ieee.org/document/365700), the original
+[Regev LWE paper (2005)](https://cims.nyu.edu/~regev/papers/qcrypt.pdf),
+[the original RSA paper (1978)](https://people.csail.mit.edu/rivest/Rsapaper.pdf), and
+[Daniel J. Bernstein's blog](https://blog.cr.yp.to/) for colorful commentary on all
+of it.*
