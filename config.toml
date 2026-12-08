@@ -52,6 +52,9 @@ DefaultContentLanguage = "en"
   ShowWordCount = false
   mainSections = ["post"]
 
+  [params.analytics.googleAnalytics]
+    id = "__GA_ID__" # substituted from repo secret during CI
+
   [params.homeInfoParams]
     Title = "Hi, I'm Sam(antha) 👋"
     Content = """

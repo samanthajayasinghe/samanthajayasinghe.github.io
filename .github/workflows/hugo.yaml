@@ -47,6 +47,10 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Inject GA measurement ID
+        env:
+          GA_ID: ${{ secrets.GA_MESURMENT_ID }}
+        run: sed -i "s/__GA_ID__/${GA_ID}/" config.toml
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
       - name: Build with Hugo
